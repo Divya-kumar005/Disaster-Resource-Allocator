@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Relief Resource Routing System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Disaster Relief Resource Routing System</h1>
+        </header>
+        
+        <div class="main-content">
+            <div class="controls">
+                <button id="add-relief-center" class="btn">Add Relief Center</button>
+                <button id="add-affected-zone" class="btn">Add Affected Zone</button>
+                <button id="shortest-path" class="btn">Shortest Path</button>
+                <button id="optimize-delivery" class="btn">Optimize Delivery</button>
+                <button id="clear-map" class="btn">Clear Map</button>
+            </div>
+            
+            <div id="map"></div>
+            
+            <div id="results-panel">
+                <div class="panel-header">
+                    <h2>Results</h2>
+                    <button id="collapse-results" class="collapse-btn">↑</button>
+                </div>
+                <div id="results-content"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Relief Center Modal -->
+    <div id="relief-center-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Relief Center</h2>
+            <form id="relief-center-form">
+                <div class="form-group">
+                    <label for="rc-name">Name:</label>
+                    <input type="text" id="rc-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="rc-food">Food Stock:</label>
+                    <input type="number" id="rc-food" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="rc-water">Water Stock:</label>
+                    <input type="number" id="rc-water" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="rc-medicine">Medicine Stock:</label>
+                    <input type="number" id="rc-medicine" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="rc-shelter">Shelter Stock:</label>
+                    <input type="number" id="rc-shelter" min="0" required>
+                </div>
+                <input type="hidden" id="rc-lat">
+                <input type="hidden" id="rc-lng">
+                <button type="submit" class="btn">Add Center</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Affected Zone Modal -->
+    <div id="affected-zone-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Affected Zone</h2>
+            <form id="affected-zone-form">
+                <div class="form-group">
+                    <label for="az-name">Name:</label>
+                    <input type="text" id="az-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="az-food">Food Demand:</label>
+                    <input type="number" id="az-food" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="az-water">Water Demand:</label>
+                    <input type="number" id="az-water" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="az-medicine">Medicine Demand:</label>
+                    <input type="number" id="az-medicine" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="az-shelter">Shelter Demand:</label>
+                    <input type="number" id="az-shelter" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="az-priority">Priority Level:</label>
+                    <select id="az-priority" required>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <input type="hidden" id="az-lat">
+                <input type="hidden" id="az-lng">
+                <button type="submit" class="btn">Add Zone</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+    <script src="map.js"></script>
+    <script src="ui.js"></script>
+    <script src="api.js"></script>
+</body>
+</html>
